@@ -1,0 +1,189 @@
+
+==============================================================================
+PARTIE 1 — Modèle booléen
+==============================================================================
+Index inversé :
+  algorithms   -> {D1, D4, D5}
+  analyse      -> {D1}
+  analysis     -> {D6}
+  data         -> {D1, D6, D8}
+  documents    -> {D2, D4, D7}
+  engines      -> {D7}
+  improves     -> {D3}
+  information  -> {D2, D3, D8}
+  learning     -> {D1, D3, D6}
+  machine      -> {D1, D3, D6}
+  management   -> {D8}
+  methods      -> {D6}
+  rank         -> {D4}
+  ranking      -> {D5}
+  relevant     -> {D4}
+  retrieval    -> {D2, D3, D5}
+  retrieve     -> {D7}
+  search       -> {D2, D4, D7}
+  support      -> {D8}
+  systems      -> {D2, D5, D8}
+  use          -> {D5}
+  uses         -> {D6}
+  web          -> {D7}
+
+  Q: machine AND learning                       -> {D1, D3, D6}
+
+  Q: retrieval AND systems                      -> {D2, D5}
+
+  Q: machine OR retrieval                       -> {D1, D2, D3, D5, D6}
+
+  Q: search AND NOT learning                    -> {D2, D4, D7}
+
+  Q: (machine OR information) AND retrieval     -> {D2, D3}
+     étape 1: terme 'machine'    = {D1, D3, D6}
+     étape 2: terme 'information' = {D2, D3, D8}
+     étape 3: OR                 = {D1, D2, D3, D6, D8}
+     étape 4: terme 'retrieval'  = {D2, D3, D5}
+     étape 5: AND                = {D2, D3}
+
+  Terme absent : 'blockchain' -> ∅ | 'machine AND blockchain' -> ∅
+
+==============================================================================
+PARTIE 2 — Similarités
+==============================================================================
+  Test A,B : Jaccard=0.5000 (attendu 2/4=0.5) | Dice=0.6667 (attendu 4/6=0.6667)
+  Test cosinus X=[1, 1, 0], Y=[1, 0, 1] : X·Y=1, ||X||=1.4142, ||Y||=1.4142 -> cos=0.5000 (attendu 1/2)
+
+  Jaccard (requête ['learning', 'machine', 'retrieval']) — classement complet :
+    1. D3  0.6000   <- top 3
+    2. D1  0.3333   <- top 3
+    3. D6  0.2857   <- top 3
+    4. D2  0.1429
+    5. D5  0.1429
+    6. D4  0.0000
+    7. D7  0.0000
+    8. D8  0.0000
+
+  Dice (requête ['learning', 'machine', 'retrieval']) — classement complet :
+    1. D3  0.7500   <- top 3
+    2. D1  0.5000   <- top 3
+    3. D6  0.4444   <- top 3
+    4. D2  0.2500
+    5. D5  0.2500
+    6. D4  0.0000
+    7. D7  0.0000
+    8. D8  0.0000
+
+==============================================================================
+PARTIE 3 — Modèle vectoriel TF-IDF
+==============================================================================
+  Vocabulaire (23) : ['algorithms', 'analyse', 'analysis', 'data', 'documents', 'engines', 'improves', 'information', 'learning', 'machine', 'management', 'methods', 'rank', 'ranking', 'relevant', 'retrieval', 'retrieve', 'search', 'support', 'systems', 'use', 'uses', 'web']
+
+  term           df   IDF=ln(N/df)
+  algorithms      3   0.9808
+  analyse         1   2.0794
+  analysis        1   2.0794
+  data            3   0.9808
+  documents       3   0.9808
+  engines         1   2.0794
+  improves        1   2.0794
+  information     3   0.9808
+  learning        3   0.9808
+  machine         3   0.9808
+  management      1   2.0794
+  methods         1   2.0794
+  rank            1   2.0794
+  ranking         1   2.0794
+  relevant        1   2.0794
+  retrieval       3   0.9808
+  retrieve        1   2.0794
+  search          3   0.9808
+  support         1   2.0794
+  systems         3   0.9808
+  use             1   2.0794
+  uses            1   2.0794
+  web             1   2.0794
+
+  Matrice TF-IDF (lignes=docs, colonnes=vocabulaire, 3 décimales) :
+  D1: 0.981 2.079 0.000 0.981 0.000 0.000 0.000 0.000 0.981 0.981 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+  D2: 0.000 0.000 0.000 0.000 0.981 0.000 0.000 0.981 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.981 0.000 0.981 0.000 0.981 0.000 0.000 0.000
+  D3: 0.000 0.000 0.000 0.000 0.000 0.000 2.079 0.981 0.981 0.981 0.000 0.000 0.000 0.000 0.000 0.981 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+  D4: 0.981 0.000 0.000 0.000 0.981 0.000 0.000 0.000 0.000 0.000 0.000 0.000 2.079 0.000 2.079 0.000 0.000 0.981 0.000 0.000 0.000 0.000 0.000
+  D5: 0.981 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 2.079 0.000 0.981 0.000 0.000 0.000 0.981 2.079 0.000 0.000
+  D6: 0.000 0.000 2.079 0.981 0.000 0.000 0.000 0.000 0.981 0.981 0.000 2.079 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 2.079 0.000
+  D7: 0.000 0.000 0.000 0.000 0.981 2.079 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 2.079 0.981 0.000 0.000 0.000 0.000 2.079
+  D8: 0.000 0.000 0.000 0.981 0.000 0.000 0.000 0.981 0.000 0.000 2.079 0.000 0.000 0.000 0.000 0.000 0.000 0.000 2.079 0.981 0.000 0.000 0.000
+
+  Vecteur requête : {'learning': 0.9808, 'machine': 0.9808, 'retrieval': 0.9808}
+
+  Scores cosinus (from scratch) :
+    1. D3  0.5943   <- top 3
+    2. D1  0.3962   <- top 3
+    3. D6  0.2844   <- top 3
+    4. D2  0.2582
+    5. D5  0.1667
+    6. D4  0.0000
+    7. D7  0.0000
+    8. D8  0.0000
+
+  sklearn (smooth_idf=False, norm=None) : idf = ln(N/df)+1
+    vocab identique : True
+    idf sklearn['machine'] = 1.9808 vs ln(8/3) = 0.9808
+    classement : [('D3', 0.6838), ('D1', 0.4558), ('D6', 0.3607), ('D2', 0.2582), ('D5', 0.2063), ('D4', 0.0), ('D7', 0.0), ('D8', 0.0)]
+  sklearn + idf_ forcé à ln(N/df) :
+    classement : [('D3', 0.5943), ('D1', 0.3962), ('D6', 0.2844), ('D2', 0.2582), ('D5', 0.1667), ('D4', 0.0), ('D7', 0.0), ('D8', 0.0)]
+    écart max vs from-scratch : 0.00e+00
+
+==============================================================================
+PARTIE 4 — BM25
+==============================================================================
+  N=8  avgdl=5.1250
+  Longueurs : {'D1': 5, 'D2': 5, 'D3': 5, 'D4': 5, 'D5': 5, 'D6': 6, 'D7': 5, 'D8': 5}
+  df        : {'machine': 3, 'learning': 3, 'retrieval': 3} (termes de la requête)
+
+  k1=1.5, b=0.75 (référence)
+    D3:2.8648  D1:1.9099  D6:1.7542  D2:0.9549  D5:0.9549  D4:0.0000  D7:0.0000  D8:0.0000
+
+  k1=1.5, b=0.0 (b=0)
+    D3:2.8334  D1:1.8889  D6:1.8889  D2:0.9445  D5:0.9445  D4:0.0000  D7:0.0000  D8:0.0000
+
+  k1=1.5, b=1.0 (b=1)
+    D3:2.8755  D1:1.9170  D6:1.7134  D2:0.9585  D5:0.9585  D4:0.0000  D7:0.0000  D8:0.0000
+
+  k1=0.5, b=0.75 (k1=0.5)
+    D3:2.8508  D1:1.9005  D6:1.8116  D2:0.9503  D5:0.9503  D4:0.0000  D7:0.0000  D8:0.0000
+
+  k1=2.0, b=0.75 (k1=2.0)
+    D3:2.8684  D1:1.9122  D6:1.7404  D2:0.9561  D5:0.9561  D4:0.0000  D7:0.0000  D8:0.0000
+
+  Saturation TF (b=0) : f(k1+1)/(f+k1), asymptote = k1+1
+    k1=0.5: f=1:1.000  f=2:1.200  f=3:1.286  f=5:1.364  f=10:1.429  f=20:1.463  (asymptote 1.5)
+    k1=1.5: f=1:1.000  f=2:1.429  f=3:1.667  f=5:1.923  f=10:2.174  f=20:2.326  (asymptote 2.5)
+    k1=2.0: f=1:1.000  f=2:1.500  f=3:1.800  f=5:2.143  f=10:2.500  f=20:2.727  (asymptote 3.0)
+
+  rank_bm25 BM25Okapi(k1=1.5,b=0.75,epsilon=0.25), idf=ln((N-n+0.5)/(n+0.5)) :
+    D3:1.3710  D1:0.9140  D6:0.8395  D2:0.4570  D5:0.4570  D4:0.0000  D7:0.0000  D8:0.0000
+
+==============================================================================
+PARTIE 5 — Évaluation comparative
+==============================================================================
+
+  Requête « machine learning »   Boolean (AND) = {D1, D3, D6}
+    TF-IDF/cos  classement: D1:0.4852  D3:0.4852  D6:0.3483
+    BM25        classement: D1:1.9099  D3:1.9099  D6:1.7542
+    Jaccard     top 3: D1:0.4000  D3:0.4000  D6:0.3333
+    Dice        top 3: D1:0.5714  D3:0.5714  D6:0.5000
+
+  Requête « information retrieval »   Boolean (AND) = {D2, D3}
+    TF-IDF/cos  classement: D2:0.6325  D3:0.4852  D5:0.2042  D8:0.2042
+    BM25        classement: D2:1.9099  D3:1.9099  D5:0.9549  D8:0.9549
+    Jaccard     top 3: D2:0.4000  D3:0.4000  D5:0.1667
+    Dice        top 3: D2:0.5714  D3:0.5714  D5:0.2857
+
+  Requête « search algorithms »   Boolean (AND) = {D4}
+    TF-IDF/cos  classement: D4:0.4084  D2:0.3162  D1:0.2426  D5:0.2042  D7:0.1797
+    BM25        classement: D4:1.9099  D1:0.9549  D2:0.9549  D5:0.9549  D7:0.9549
+    Jaccard     top 3: D4:0.4000  D1:0.1667  D2:0.1667
+    Dice        top 3: D4:0.5714  D1:0.2857  D2:0.2857
+
+  Requête « data analysis »   Boolean (AND) = {D6}
+    TF-IDF/cos  classement: D6:0.5774  D1:0.1464  D8:0.1232
+    BM25        classement: D6:2.5410  D1:0.9549  D8:0.9549
+    Jaccard     top 3: D6:0.3333  D1:0.1667  D8:0.1667
+    Dice        top 3: D6:0.5000  D1:0.2857  D8:0.2857

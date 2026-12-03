@@ -1,0 +1,21 @@
+query,model,D1,D2,D3,D4,D5,D6,D7,D8
+machine learning,Boolean(AND),IN,—,IN,—,—,IN,—,—
+machine learning,TF-IDF/cos,0.4852,0,0.4852,0,0,0.3483,0,0
+machine learning,BM25,1.9099,0,1.9099,0,0,1.7542,0,0
+machine learning,Jaccard,0.4000,0,0.4000,0,0,0.3333,0,0
+machine learning,Dice,0.5714,0,0.5714,0,0,0.5000,0,0
+information retrieval,Boolean(AND),—,IN,IN,—,—,—,—,—
+information retrieval,TF-IDF/cos,0,0.6325,0.4852,0,0.2042,0,0,0.2042
+information retrieval,BM25,0,1.9099,1.9099,0,0.9549,0,0,0.9549
+information retrieval,Jaccard,0,0.4000,0.4000,0,0.1667,0,0,0.1667
+information retrieval,Dice,0,0.5714,0.5714,0,0.2857,0,0,0.2857
+search algorithms,Boolean(AND),—,—,—,IN,—,—,—,—
+search algorithms,TF-IDF/cos,0.2426,0.3162,0,0.4084,0.2042,0,0.1797,0
+search algorithms,BM25,0.9549,0.9549,0,1.9099,0.9549,0,0.9549,0
+search algorithms,Jaccard,0.1667,0.1667,0,0.4000,0.1667,0,0.1667,0
+search algorithms,Dice,0.2857,0.2857,0,0.5714,0.2857,0,0.2857,0
+data analysis,Boolean(AND),—,—,—,—,—,IN,—,—
+data analysis,TF-IDF/cos,0.1464,0,0,0,0,0.5774,0,0.1232
+data analysis,BM25,0.9549,0,0,0,0,2.5410,0,0.9549
+data analysis,Jaccard,0.1667,0,0,0,0,0.3333,0,0.1667
+data analysis,Dice,0.2857,0,0,0,0,0.5000,0,0.2857
